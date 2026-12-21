@@ -1,0 +1,72 @@
+services:
+
+  database:
+    image: mysql:8.0
+    container_name: shipping-wordpress-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - wordpress_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:latest
+    container_name: shipping-wordpress
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      API_ADMIN_TOKEN: ${API_ADMIN_TOKEN}
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wordpress_files:/var/www/html
+    depends_on:
+      database:
+        condition: service_healthy
+
+
+  shipping-postgres:
+    image: postgres:16
+    container_name: shipping-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shipping
+      POSTGRES_USER: shippinguser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - shipping_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shippinguser -d shipping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  shipping-api:
+    build: ./backend
+    container_name: shipping-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql://shippinguser:${POSTGRES_PASSWORD}@shipping-postgres:5432/shipping
+      API_ADMIN_TOKEN: ${API_ADMIN_TOKEN:?API_ADMIN_TOKEN must be set in .env}
+    depends_on:
+      shipping-postgres:
+        condition: service_healthy
+
+
+volumes:
+  wordpress_db:
+  wordpress_files:
+  shipping_postgres_data:

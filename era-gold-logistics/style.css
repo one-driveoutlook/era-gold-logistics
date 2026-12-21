@@ -1,0 +1,700 @@
+/*
+Theme Name: Era Gold Logistics
+Theme URI: https://example.com/
+Author: Era Gold Logistics
+Description: Premium navy and gold courier and logistics theme.
+Version: 2.0
+Text Domain: era-gold-logistics
+*/
+:root{--egl-navy:#071a2c;--egl-navy2:#102b45;--egl-gold:#d5ad59;--egl-cream:#f5f3ee;--egl-ink:#14283b;--egl-muted:#687787}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--egl-ink);font-family:Inter,Arial,sans-serif;background:#fff}
+img{max-width:100%;height:auto}
+a{color:inherit}
+.egl-modern{overflow:hidden}
+.egl-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.egl-hero{position:relative;min-height:690px;display:flex;align-items:center;background:#071a2c;color:#fff;isolation:isolate}
+.egl-hero-video,.egl-hero-image,.egl-hero-shade{position:absolute;inset:0;width:100%;height:100%}
+.egl-hero-video{object-fit:cover;z-index:-3}
+.egl-hero-image{z-index:-2;background-image:url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2200&q=85');background-position:center;background-size:cover}
+.egl-hero:has(.egl-hero-video) .egl-hero-image{opacity:.16}
+.egl-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(4,18,32,.94) 0%,rgba(4,18,32,.78) 48%,rgba(4,18,32,.24) 100%)}
+.egl-hero-content{padding-top:100px;padding-bottom:105px}
+.egl-eyebrow,.egl-kicker{font-size:11px;letter-spacing:2.2px;font-weight:800;color:var(--egl-gold)}
+.egl-eyebrow{display:flex;align-items:center;gap:12px}
+.egl-eyebrow span{width:30px;height:2px;background:var(--egl-gold)}
+.egl-hero h1{font-size:clamp(46px,6.5vw,82px);line-height:1.02;letter-spacing:-3px;max-width:850px;margin:26px 0 22px;color:#fff}
+.egl-hero h1 em,.egl-section h2 em,.egl-track-intro h2 em,.egl-feature h2 em,.egl-cta h2 em{font-family:Georgia,serif;font-weight:400;color:var(--egl-gold)}
+.egl-hero-content>p{font-size:18px;line-height:1.75;color:#e1e7ed;max-width:590px}
+.egl-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.egl-btn{display:inline-flex;align-items:center;justify-content:center;gap:25px;padding:16px 22px;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.3px;border:1px solid transparent;transition:transform .2s,background .2s}
+.egl-btn:hover{transform:translateY(-3px)}
+.egl-btn-gold{background:var(--egl-gold);color:#111f2d}
+.egl-btn-gold:hover{background:#e5c77e}
+.egl-btn-glass{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
+.egl-btn-navy{background:var(--egl-navy);color:#fff;cursor:pointer}
+.egl-hero-proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:54px;color:#e4eaf0;font-size:12px}
+.egl-hero-proof span: first-letter{color:var(--egl-gold)}
+.egl-hero-caption{position:absolute;right:5%;bottom:34px;display:flex;flex-direction:column;text-align:right;color:#fff;letter-spacing:3px}
+.egl-hero-caption b{font-size:22px}.egl-hero-caption span{font-size:9px;color:var(--egl-gold)}
+.egl-track-wrap{position:relative;margin-top:-42px;z-index:2}
+.egl-track-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;padding:38px 42px;background:#fff;box-shadow:0 18px 60px rgba(8,28,48,.13);border-top:3px solid var(--egl-gold)}
+.egl-track-intro h2,.egl-section h2,.egl-feature h2,.egl-cta h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}
+.egl-track-intro p,.egl-section-head>p{color:var(--egl-muted);line-height:1.7;margin:0}
+.egl-track-form{align-self:center}
+.egl-track-form label{display:block;font-size:12px;font-weight:800;margin-bottom:10px}
+.egl-track-controls{display:flex;gap:10px}
+.egl-track-controls input{min-width:0;flex:1;padding:17px 16px;border:1px solid #dce2e7;font:inherit;font-size:14px}
+.egl-track-message{font-size:12px;color:var(--egl-muted);margin:12px 0 0}
+.egl-result-card{background:#f3f5f7;border-left:3px solid var(--egl-gold);padding:18px 22px;margin-top:16px;border-radius:3px}
+.egl-result-card h3{margin:0 0 12px}.egl-result-card p{margin:7px 0;font-size:13px}
+.egl-section{padding:100px 0}
+.egl-services{background:var(--egl-cream)}
+.egl-section-head{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:36px}
+.egl-section-head>div{max-width:650px}.egl-section-head>p{max-width:370px}
+.egl-service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.egl-service-card{background:#fff;box-shadow:0 8px 30px rgba(10,28,45,.06);transition:transform .25s,box-shadow .25s}
+.egl-service-card:hover{transform:translateY(-7px);box-shadow:0 16px 38px rgba(10,28,45,.13)}
+.egl-service-card img{display:block;width:100%;height:190px;object-fit:cover}
+.egl-service-copy{padding:22px}
+.egl-service-copy>span{font-size:10px;letter-spacing:1.5px;color:#a17a32;font-weight:800}
+.egl-service-copy h3{font-size:21px;margin:12px 0 9px;color:var(--egl-navy)}
+.egl-service-copy p{font-size:13px;line-height:1.7;color:var(--egl-muted);min-height:68px}
+.egl-service-copy a{font-size:12px;font-weight:800;text-decoration:none;color:var(--egl-navy)}
+.egl-feature{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--egl-navy);color:#fff}
+.egl-feature-photo{background:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85') center/cover;min-height:420px}
+.egl-feature-copy{padding:80px clamp(35px,7vw,110px);align-self:center}
+.egl-feature h2{font-size:clamp(36px,4vw,54px);margin:18px 0}
+.egl-feature-copy>p{color:#d5dfe8;line-height:1.8;max-width:490px;margin-bottom:28px}
+.egl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;border-top:1px solid #e1e5e9;padding-top:28px}
+.egl-steps>div{position:relative}
+.egl-steps b{font-family:Georgia,serif;color:var(--egl-gold);font-size:28px}
+.egl-steps h3{font-size:17px;color:var(--egl-navy);margin:16px 0 8px}
+.egl-steps p{font-size:13px;line-height:1.7;color:var(--egl-muted)}
+.egl-cta{background:#0b2238;color:#fff;padding:76px 0}
+.egl-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.egl-cta h2{font-size:clamp(36px,4vw,54px);margin:14px 0}
+.egl-cta p{color:#d5dfe8;line-height:1.7}
+.egl-cta-inner>.egl-btn{flex-shrink:0}
+@media(max-width:900px){.egl-service-grid{grid-template-columns:repeat(2,1fr)}.egl-track-card{grid-template-columns:1fr;gap:24px}.egl-feature{grid-template-columns:1fr}.egl-feature-photo{min-height:330px}.egl-section-head{align-items:start;flex-direction:column;gap:15px}}
+@media(max-width:600px){.egl-container{width:min(100% - 32px,1180px)}.egl-hero{min-height:650px}.egl-hero-content{padding-top:85px;padding-bottom:95px}.egl-hero h1{letter-spacing:-1.5px}.egl-hero-content>p{font-size:16px}.egl-hero-proof{gap:12px;flex-direction:column;margin-top:35px}.egl-track-card{padding:26px 20px}.egl-track-controls{flex-direction:column}.egl-track-controls .egl-btn{width:100%}.egl-section{padding:70px 0}.egl-service-grid{grid-template-columns:1fr}.egl-service-card img{height:220px}.egl-service-copy p{min-height:0}.egl-steps{grid-template-columns:1fr 1fr;gap:18px}.egl-cta-inner{align-items:flex-start;flex-direction:column}.egl-hero-caption{right:16px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.egl-btn,.egl-service-card{transition:none}}
+
+
+/* ERA GOLD HEADER FIX */
+body{margin:0;font-family:Arial,sans-serif;color:#14283b}
+.site-header{width:100%;background:#071a2c;color:#fff;position:relative;z-index:1000;box-shadow:0 3px 15px #0002}
+.site-header .container{width:min(1200px,92%);margin:auto}
+.header-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#fff!important;flex-shrink:0}
+.brand-mark{width:46px;height:46px;border:2px solid #d5ad59;border-radius:50%;display:grid;place-items:center;color:#d5ad59;font-weight:900;font-size:17px}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:2px;line-height:1.3}
+.brand-name span{display:block;color:#d5ad59;font-size:11px;letter-spacing:3px}
+.main-nav .nav-list{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.main-nav .nav-list li{margin:0;padding:0}
+.main-nav .nav-list a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
+.main-nav .nav-list a:hover{color:#d5ad59}
+.header-cta{background:#d5ad59;color:#071a2c!important;text-decoration:none!important;padding:14px 20px;font-weight:800;font-size:13px;white-space:nowrap}
+.header-cta span{margin-left:8px}
+@media(max-width:760px){.header-inner{padding:18px 0;flex-wrap:wrap;gap:16px}.main-nav{width:100%;order:3}.main-nav .nav-list{flex-wrap:wrap;gap:12px 20px}.header-cta{margin-left:auto}.brand-name{font-size:14px}}
+
+/* FINAL FOOTER OVERRIDE */
+html body footer.site-footer{
+  display:block!important;
+  width:100%!important;
+  background:#071a2c!important;
+  color:#ffffff!important;
+  padding:60px 0 0!important;
+  margin:0!important;
+}
+html body footer.site-footer .footer-main{
+  display:grid!important;
+  grid-template-columns:1.4fr 1fr 1fr!important;
+  gap:50px!important;
+  width:92%!important;
+  max-width:1200px!important;
+  margin:0 auto!important;
+  padding:0 0 45px!important;
+}
+html body footer.site-footer h3{color:#d5ad59!important}
+html body footer.site-footer p{color:#d5dce4!important;line-height:1.8!important}
+html body footer.site-footer .footer-main>div:nth-child(2)>a{
+  display:block!important;
+  color:#ffffff!important;
+  text-decoration:none!important;
+  margin:0 0 14px!important;
+}
+html body footer.site-footer .footer-bottom{
+  display:block!important;
+  background:#041321!important;
+  color:#d5ad59!important;
+  padding:20px 0!important;
+}
+@media(max-width:700px){
+ html body footer.site-footer .footer-main{grid-template-columns:1fr!important;gap:25px!important}
+}
+
+/* ERA GOLD LOGISTICS - PREMIUM SERVICES PAGE */
+.egl-services{color:#172638;background:#fff;font-family:inherit}
+.egl-services *{box-sizing:border-box}
+.egl-services .egl-services-hero{background:linear-gradient(120deg,#071a2c 0%,#102d46 65%,#173c57 100%);padding:100px 7%;color:#fff;position:relative;overflow:hidden}
+.egl-services .egl-services-hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(213,173,89,.22);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 45px rgba(213,173,89,.04),0 0 0 90px rgba(213,173,89,.03)}
+.egl-services .egl-eyebrow{color:#d5ad59;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800;margin:0 0 18px}
+.egl-services .egl-services-hero h1{color:#fff;font-size:clamp(38px,5vw,64px);line-height:1.08;max-width:760px;margin:0 0 22px;font-weight:800}
+.egl-services .egl-services-hero p{color:#d9e1e8;font-size:18px;line-height:1.8;max-width:700px;margin:0}
+.egl-services .egl-services-inner{max-width:1180px;margin:auto;padding:78px 24px}
+.egl-services .egl-section-heading{text-align:center;max-width:760px;margin:0 auto 42px}
+.egl-services .egl-section-heading h2{font-size:clamp(29px,4vw,42px);line-height:1.2;color:#071a2c;margin:0 0 14px;font-weight:800}
+.egl-services .egl-section-heading p{color:#647384;font-size:16px;line-height:1.8;margin:0}
+.egl-services .egl-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.egl-services .egl-service-card{border:1px solid #e5eaf0;padding:32px 28px;background:#fff;box-shadow:0 12px 35px rgba(7,26,44,.055);transition:transform .2s,box-shadow .2s}
+.egl-services .egl-service-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(7,26,44,.11)}
+.egl-services .egl-service-icon{width:52px;height:52px;display:grid;place-items:center;background:#f8f3e8;color:#9c762e;font-size:24px;margin-bottom:23px}
+.egl-services .egl-service-card h3{color:#071a2c;font-size:21px;margin:0 0 12px;font-weight:800}
+.egl-services .egl-service-card p{color:#667586;font-size:15px;line-height:1.8;margin:0}
+.egl-services .egl-promise{background:#f5f7f9}
+.egl-services .egl-promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.egl-services .egl-promise-item{border-left:3px solid #d5ad59;padding:5px 0 5px 20px}
+.egl-services .egl-promise-item h3{color:#071a2c;font-size:19px;margin:0 0 9px}
+.egl-services .egl-promise-item p{color:#647384;font-size:14px;line-height:1.8;margin:0}
+.egl-services .egl-services-cta{background:#071a2c;padding:65px 24px;text-align:center;color:#fff}
+.egl-services .egl-services-cta h2{color:#fff;font-size:clamp(28px,4vw,40px);margin:0 0 14px}
+.egl-services .egl-services-cta p{color:#d6dfe7;max-width:650px;margin:0 auto 26px;line-height:1.8}
+.egl-services .egl-button{display:inline-block;background:#d5ad59;color:#071a2c!important;text-decoration:none!important;padding:15px 25px;font-weight:800;letter-spacing:.3px}
+.egl-services .egl-button:hover{background:#edcc82;color:#071a2c!important}
+@media(max-width:850px){.egl-services .egl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.egl-services .egl-promise-grid{grid-template-columns:1fr}.egl-services .egl-services-hero{padding:75px 7%}}
+@media(max-width:560px){.egl-services .egl-service-grid{grid-template-columns:1fr}.egl-services .egl-services-inner{padding:55px 20px}.egl-services .egl-service-card{padding:26px 23px}}
+
+/* PREMIUM TRACK SHIPMENT PAGE */
+.egl-tracking-page{background:#f4f6f8;color:#14283b}
+.egl-tracking-page *{box-sizing:border-box}
+.egl-tracking-hero{background:linear-gradient(115deg,#061727,#102e47);padding:85px 8% 125px;color:white;position:relative;overflow:hidden}
+.egl-tracking-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(213,173,89,.25);border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 50px rgba(213,173,89,.04),0 0 0 100px rgba(213,173,89,.03)}
+.egl-tracking-eyebrow,.egl-tracking-kicker{font-size:11px;letter-spacing:3px;font-weight:800;color:#d5ad59}
+.egl-tracking-hero h1{font-size:clamp(42px,6vw,68px);line-height:1.05;color:white;margin:22px 0;font-weight:800}
+.egl-tracking-hero h1 em,.egl-tracking-search h2 em{font-family:Georgia,serif;color:#d5ad59;font-weight:400}
+.egl-tracking-hero>p{max-width:620px;color:#d6e0e9;line-height:1.8;font-size:17px}
+.egl-tracking-main{max-width:1000px;margin:-65px auto 0;padding:0 24px;position:relative;z-index:2}
+.egl-tracking-search{background:#fff;padding:45px 50px;box-shadow:0 20px 60px rgba(7,26,44,.12);border-top:4px solid #d5ad59}
+.egl-tracking-search-icon{font-size:34px;color:#b58b3c;margin-bottom:14px}
+.egl-tracking-search h2{font-size:clamp(30px,4vw,42px);color:#071a2c;margin:12px 0}
+.egl-tracking-search>p{color:#657586;line-height:1.7}
+.egl-tracking-search label{display:block;font-size:12px;font-weight:800;margin:27px 0 10px}
+.egl-tracking-input-row{display:flex;gap:12px}
+.egl-tracking-input-row input{flex:1;min-width:0;padding:18px;border:1px solid #d9e0e6;font:inherit;font-size:15px}
+.egl-tracking-input-row button{border:0;background:#071a2c;color:#d5ad59;padding:0 25px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.egl-tracking-input-row button:hover{background:#153954}
+.egl-tracking-input-row button:disabled{opacity:.65;cursor:wait}
+#egl-tracking-page-message{font-size:13px;color:#687888;margin:14px 0 0}
+.egl-tracking-result-card{margin-top:24px;padding:25px;background:#f5f7f9;border:1px solid #e1e7ec;border-left:4px solid #d5ad59}
+.egl-tracking-result-heading{font-size:11px;letter-spacing:2px;font-weight:800;color:#9b762f}
+.egl-tracking-status{display:inline-block;margin:15px 0;padding:9px 15px;background:#e9dfc8;color:#604717;font-weight:800;font-size:14px}
+.egl-tracking-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.egl-tracking-result-item{display:flex;flex-direction:column;gap:7px}
+.egl-tracking-result-item span{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#718091}
+.egl-tracking-result-item strong{font-size:15px;color:#14283b;overflow-wrap:anywhere}
+.egl-tracking-info{max-width:1100px;margin:auto;padding:75px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:35px}
+.egl-tracking-info>div{border-left:3px solid #d5ad59;padding:5px 0 5px 20px}
+.egl-tracking-info>div>span{font-size:12px;color:#b58b3c;font-weight:800;letter-spacing:2px}
+.egl-tracking-info h3{font-size:19px;color:#071a2c;margin:12px 0}
+.egl-tracking-info p{font-size:14px;color:#687888;line-height:1.8}
+.egl-tracking-bottom{background:#071a2c;text-align:center;padding:60px 24px;color:white}
+.egl-tracking-bottom h2{color:white;font-size:clamp(25px,4vw,36px);margin:0 0 12px}
+.egl-tracking-bottom p{color:#d6e0e9;line-height:1.8}
+.egl-tracking-bottom a{display:inline-block;background:#d5ad59;color:#071a2c!important;text-decoration:none!important;font-weight:800;padding:15px 23px;margin-top:15px;font-size:12px;letter-spacing:1px}
+@media(max-width:650px){.egl-tracking-hero{padding:65px 24px 105px}.egl-tracking-main{padding:0 15px}.egl-tracking-search{padding:30px 22px}.egl-tracking-input-row{flex-direction:column}.egl-tracking-input-row button{padding:17px}.egl-tracking-info{grid-template-columns:1fr;padding:50px 25px;gap:24px}.egl-tracking-result-grid{grid-template-columns:1fr}}
+
+/* EGL_PAGE_UPGRADES_CSS_START */
+.egl-portal{max-width:1160px;margin:0 auto;padding:64px 24px 80px;color:#17243a}
+.egl-portal-hero{padding:58px 54px;border-radius:22px;background:linear-gradient(120deg,#101f38,#1c3555);color:#fff;margin-bottom:28px}
+.egl-portal-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0;color:#fff}
+.egl-portal-hero p{max-width:650px;color:#dce4ef;font-size:17px;margin:12px 0 0}
+.egl-eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#d6ad58}
+.egl-portal-panel{background:#fff;border:1px solid #e5e9ef;border-radius:18px;padding:34px;box-shadow:0 14px 40px rgba(16,31,56,.07)}
+.egl-portal-panel h2,.egl-contact-aside h2{color:#14243d;font-size:26px;margin:0 0 10px}
+.egl-portal-panel p,.egl-contact-aside p{color:#647187}
+.egl-portal-form label,.egl-contact-form label{display:block;font-weight:700;color:#26364d;margin:20px 0 8px}
+.egl-portal-input-row{display:flex;gap:12px}
+.egl-portal input,.egl-portal select,.egl-portal textarea{width:100%;box-sizing:border-box;border:1px solid #d8dee8;border-radius:9px;padding:14px 15px;background:#fff;color:#17243a;font:inherit}
+.egl-portal button{border:0;border-radius:9px;padding:14px 24px;background:#d3a64d;color:#14243d;font-weight:800;cursor:pointer}
+.egl-portal button:disabled{opacity:.6;cursor:wait}
+#egl-tracking-message{margin-top:18px;font-weight:700;color:#294563}
+.egl-portal-result{margin-top:18px;border:1px solid #e2e8ef;border-radius:12px;overflow:hidden}
+.egl-portal-result-item{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;border-bottom:1px solid #edf0f4}
+.egl-portal-result-item:last-child{border-bottom:0}
+.egl-portal-result-item span{color:#68758a}
+.egl-portal-result-item strong{text-align:right;color:#17243a}
+.egl-portal-note{margin-top:24px;padding:24px;border-radius:14px;background:#f3f6fa}
+.egl-portal-note p{margin:7px 0}
+.egl-portal-note a,.egl-contact-track-link{color:#9b7125;font-weight:800;text-decoration:none}
+.egl-contact-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.egl-contact-form{display:grid;grid-template-columns:1fr}
+.egl-contact-form label{margin-top:17px}
+.egl-contact-form button{margin-top:22px;justify-self:start}
+.egl-contact-aside{padding:32px;border-radius:18px;background:#f2f5f9}
+.egl-contact-aside h2{margin-top:14px}
+.egl-contact-email{margin-top:28px;padding-top:20px;border-top:1px solid #dce2ea;display:grid;gap:8px}
+.egl-contact-email span,.egl-contact-small{font-size:13px;color:#68758a}
+.egl-contact-email strong{overflow-wrap:anywhere;color:#17243a}
+.egl-contact-small{margin-top:24px}
+.egl-contact-alert{padding:13px 15px;border-radius:9px;margin:16px 0;font-weight:700}
+.egl-contact-alert.success{background:#e9f6ed;color:#20633a}
+.egl-contact-alert.error{background:#fff0ed;color:#a33b2b}
+@media(max-width:700px){.egl-portal{padding:35px 16px 55px}.egl-portal-hero{padding:38px 25px}.egl-portal-panel{padding:23px}.egl-portal-input-row{flex-direction:column}.egl-portal-input-row button{width:100%}.egl-contact-layout{grid-template-columns:1fr}.egl-portal-result-item{flex-direction:column;gap:5px}.egl-portal-result-item strong{text-align:left}}
+/* EGL_PAGE_UPGRADES_CSS_END */
+
+/* EGL_ABOUT_UPGRADE_START */
+.egl-about{max-width:1160px;margin:0 auto;padding:64px 24px 80px;color:#17243a}
+.egl-about-hero{padding:65px 55px;border-radius:22px;background:linear-gradient(120deg,#101f38,#1d3b60);color:#fff}
+.egl-about-hero .eyebrow,.egl-about .eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#d6ad58}
+.egl-about-hero h1{font-size:clamp(36px,5vw,56px);line-height:1.1;color:#fff;margin:15px 0}
+.egl-about-hero p{font-size:18px;line-height:1.8;max-width:720px;color:#e0e7f0}
+.egl-about-section{padding:55px 10px}
+.egl-about-section h2{font-size:32px;color:#14243d;margin:10px 0 15px}
+.egl-about-section p{font-size:16px;line-height:1.85;color:#637187}
+.egl-about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.egl-about-card{padding:27px;border:1px solid #e4e9f0;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(16,31,56,.05)}
+.egl-about-card h3{font-size:19px;color:#172b47;margin:12px 0}
+.egl-about-card p{font-size:15px;margin:0}
+.egl-about-number{font-size:26px;color:#c3943d;font-weight:800}
+.egl-about-band{padding:42px;border-radius:18px;background:#f2f5f9}
+.egl-about-band h2{margin-top:0}
+.egl-about-values{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}
+.egl-about-value{padding:20px;background:#fff;border-radius:12px}
+.egl-about-value strong{color:#172b47}
+.egl-about-cta{margin-top:25px;padding:45px;border-radius:18px;background:#14243d;color:#fff}
+.egl-about-cta h2{color:#fff;font-size:30px;margin:0 0 12px}
+.egl-about-cta p{color:#dce4ef;line-height:1.8}
+.egl-about-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.egl-about-links a{display:inline-block;padding:13px 21px;border-radius:8px;background:#d3a64d;color:#14243d;font-weight:800;text-decoration:none}
+.egl-about-links a.secondary{background:transparent;color:#fff;border:1px solid #718097}
+@media(max-width:750px){.egl-about{padding:35px 16px 55px}.egl-about-hero{padding:38px 25px}.egl-about-grid{grid-template-columns:1fr}.egl-about-values{grid-template-columns:1fr}.egl-about-band,.egl-about-cta{padding:27px}}
+/* EGL_ABOUT_UPGRADE_END */
+
+
+
+/* EGL PREMIUM TRACKING RESULT */
+.egl-premium-result{margin:30px 0 0;background:#fff;border:1px solid #e8e4dc;border-radius:18px;overflow:hidden;box-shadow:0 18px 55px rgba(18,29,48,.10);color:#17243a;text-align:left}
+.egl-premium-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 26px;background:#101d32;color:#fff}
+.egl-premium-label,.egl-premium-caption{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.egl-premium-label{color:#d9bd7a}
+.egl-premium-badge{display:inline-flex;align-items:center;border-radius:30px;padding:9px 14px;background:#f1e7cf;color:#76571d;font-size:12px;font-weight:800}
+.egl-premium-reference{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:23px 26px;border-bottom:1px solid #eeeae2}
+.egl-premium-caption{color:#8791a0;margin-bottom:7px}
+.egl-premium-number{font-size:19px;letter-spacing:.4px;color:#17243a;overflow-wrap:anywhere}
+.egl-premium-copy{border:1px solid #d9bd7a;border-radius:7px;background:#fff;color:#76571d;padding:10px 14px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.egl-premium-copy:hover{background:#f8f3e8}
+.egl-premium-route{display:grid;grid-template-columns:1fr minmax(90px,.65fr) 1fr;align-items:center;gap:14px;padding:27px 26px;background:#faf9f6}
+.egl-premium-location strong{display:block;font-size:21px;color:#17243a;overflow-wrap:anywhere}
+.egl-premium-destination{text-align:right}
+.egl-premium-route-line{text-align:center;position:relative;color:#b28c43}
+.egl-premium-route-line:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:1px dashed #c9b17e}
+.egl-premium-route-line span{position:relative;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1e7cf;font-size:15px}
+.egl-premium-route-line small{display:block;margin-top:8px;font-size:8px;letter-spacing:1px;color:#8791a0;font-weight:800}
+.egl-premium-progress{padding:27px 26px 30px}
+.egl-premium-progress h3{margin:0 0 5px;font-size:18px;color:#17243a}
+.egl-premium-progress-note{margin:0;color:#7c8795;font-size:13px}
+.egl-premium-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:27px;position:relative}
+.egl-premium-steps:before{content:"";position:absolute;top:13px;left:9%;right:9%;height:2px;background:#e8e9eb}
+.egl-premium-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.egl-premium-step-dot{z-index:1;width:27px;height:27px;border:2px solid #dfe2e6;border-radius:50%;background:#fff;color:#9aa2ad;display:grid;place-items:center;font-size:10px;font-weight:800}
+.egl-premium-step.is-complete .egl-premium-step-dot{background:#b28c43;border-color:#b28c43;color:#fff}
+.egl-premium-step.is-current .egl-premium-step-dot{box-shadow:0 0 0 5px #f3ead8}
+.egl-premium-step-name{font-size:10px;line-height:1.4;color:#7c8795;font-weight:700}
+.egl-premium-step.is-current .egl-premium-step-name{color:#76571d}
+.egl-premium-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px;background:#faf9f6;border-top:1px solid #eeeae2}
+.egl-premium-updated strong{font-size:13px;color:#17243a}
+.egl-premium-support{font-size:10px;font-weight:800;letter-spacing:.7px;color:#8b6b2e;text-decoration:none}
+.egl-premium-support:hover{color:#17243a}
+@media(max-width:600px){
+ .egl-premium-top,.egl-premium-reference,.egl-premium-footer{padding:18px;flex-wrap:wrap}
+ .egl-premium-route{padding:22px 17px;gap:8px;grid-template-columns:1fr 58px 1fr}
+ .egl-premium-location strong{font-size:16px}
+ .egl-premium-progress{padding:23px 15px}
+ .egl-premium-step-name{font-size:8px}
+ .egl-premium-steps:before{left:8%;right:8%}
+ .egl-premium-footer{align-items:flex-start;flex-direction:column}
+}
+
+/* EGL PREMIUM INNER PAGES */
+body.egl-premium-page {
+    background: #f4f7fb;
+}
+
+body.egl-premium-page main,
+body.egl-premium-page .wp-site-blocks main {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 38px 22px 65px;
+}
+
+body.egl-premium-page h1 {
+    color: #102b49;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+body.egl-premium-page h2,
+body.egl-premium-page h3 {
+    color: #12385c;
+    font-weight: 750;
+}
+
+body.egl-premium-page p {
+    color: #536477;
+    line-height: 1.8;
+}
+
+body.egl-premium-page .wp-block-group,
+body.egl-premium-page .wp-block-column,
+body.egl-premium-page .wp-block-media-text {
+    border-radius: 16px;
+}
+
+body.egl-premium-page .wp-block-group.has-background {
+    padding: 25px;
+    box-shadow: 0 8px 28px rgba(18, 45, 75, .07);
+}
+
+body.egl-premium-page .wp-block-button__link,
+body.egl-premium-page button,
+body.egl-premium-page input[type="submit"] {
+    background: #c99a36;
+    color: #102b49;
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 23px;
+    font-weight: 750;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body.egl-premium-page .wp-block-button__link:hover,
+body.egl-premium-page button:hover,
+body.egl-premium-page input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 43, 73, .16);
+}
+
+body.egl-premium-page input:not([type="submit"]),
+body.egl-premium-page textarea,
+body.egl-premium-page select {
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6dfeb;
+    border-radius: 8px;
+    background: #fff;
+    color: #18334e;
+    box-sizing: border-box;
+}
+
+body.egl-premium-page input:focus,
+body.egl-premium-page textarea:focus,
+body.egl-premium-page select:focus {
+    outline: 2px solid #c99a36;
+    outline-offset: 2px;
+}
+
+body.egl-premium-page img {
+    border-radius: 12px;
+}
+
+body.egl-premium-page .wp-block-columns {
+    gap: 24px;
+}
+
+@media (max-width: 700px) {
+    body.egl-premium-page main,
+    body.egl-premium-page .wp-site-blocks main {
+        padding: 25px 16px 45px;
+    }
+
+    body.egl-premium-page .wp-block-group.has-background {
+        padding: 18px;
+    }
+}
+
+/* EGL PREMIUM CONTACT PAGE - isolated to Contact Us */
+.egl-contact-premium {
+    color: #17334e;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 15px 45px rgba(16,43,73,.10);
+}
+.egl-contact-premium .egl-contact-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(45px,7vw,85px) 28px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(120deg,#071d36,#124b70,#0b2948,#b38a35);
+    background-size: 300% 300%;
+    animation: egl-contact-motion 12s ease infinite;
+}
+.egl-contact-premium .egl-contact-hero:before,
+.egl-contact-premium .egl-contact-hero:after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: egl-contact-orbit 13s linear infinite;
+}
+.egl-contact-premium .egl-contact-hero:before {
+    top: -115px;
+    left: -65px;
+}
+.egl-contact-premium .egl-contact-hero:after {
+    right: -80px;
+    bottom: -150px;
+    width: 320px;
+    height: 320px;
+    animation-direction: reverse;
+}
+.egl-contact-premium .egl-contact-hero h1 {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: clamp(2.2rem,5vw,3.6rem);
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+.egl-contact-premium .egl-contact-hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: auto;
+    color: #e9f2fa;
+    font-size: 1.08rem;
+}
+.egl-contact-premium .egl-contact-body {
+    display: grid;
+    grid-template-columns: minmax(220px,.8fr) minmax(0,1.4fr);
+    gap: 30px;
+    padding: clamp(22px,4vw,48px);
+}
+.egl-contact-premium .egl-contact-info {
+    padding: 26px;
+    border-radius: 14px;
+    background: #f0f5fa;
+}
+.egl-contact-premium .egl-contact-info h2,
+.egl-contact-premium .egl-contact-form h2 {
+    color: #102f4e;
+    font-weight: 800;
+}
+.egl-contact-premium .egl-contact-info a {
+    color: #946c18;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.egl-contact-premium .egl-contact-form {
+    min-width: 0;
+}
+.egl-contact-premium .egl-contact-form input:not([type=submit]),
+.egl-contact-premium .egl-contact-form textarea,
+.egl-contact-premium .egl-contact-form select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #d5dfeb;
+    border-radius: 8px;
+    background: #fff;
+}
+.egl-contact-premium .egl-contact-form input[type=submit],
+.egl-contact-premium .egl-contact-form button {
+    padding: 14px 25px;
+    border: 0;
+    border-radius: 8px;
+    background: #c99a36;
+    color: #102b49;
+    font-weight: 800;
+    cursor: pointer;
+}
+.egl-contact-premium .egl-contact-form input[type=submit]:hover,
+.egl-contact-premium .egl-contact-form button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+}
+@keyframes egl-contact-motion {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes egl-contact-orbit {
+    from { transform: rotate(0deg) scale(.9); }
+    to { transform: rotate(360deg) scale(1.15); }
+}
+@media(max-width:700px) {
+    .egl-contact-premium .egl-contact-body {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .egl-contact-premium .egl-contact-hero,
+    .egl-contact-premium .egl-contact-hero:before,
+    .egl-contact-premium .egl-contact-hero:after {
+        animation: none;
+    }
+}
+
+/* ERA GOLD LOGISTICS - CONTACT PAGE PREMIUM REDESIGN */
+.egl-contact-page {
+    max-width: 1200px;
+    margin: 35px auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 15px 50px rgba(8,30,52,.13);
+}
+.egl-contact-page .egl-contact-hero {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 55px;
+    color: white;
+    background: linear-gradient(110deg,#071c32 5%,#103e60 55%,#162c43);
+}
+.egl-contact-page .egl-contact-hero:before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -180px;
+    top: -150px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.035),
+                0 0 0 90px rgba(255,255,255,.025);
+    animation: egl-contact-ring 22s linear infinite;
+}
+.egl-contact-page .egl-contact-hero:after {
+    content: "✈";
+    position: absolute;
+    right: 12%;
+    top: 22%;
+    color: #d7ad55;
+    font-size: 100px;
+    opacity: .8;
+    animation: egl-contact-flight 8s ease-in-out infinite;
+}
+.egl-contact-page .egl-contact-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+.egl-contact-page .egl-contact-eyebrow {
+    color: #e0b653;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.egl-contact-page .egl-contact-hero h1 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(38px,5vw,62px);
+    line-height: 1.08;
+    font-weight: 850;
+}
+.egl-contact-page .egl-contact-hero p {
+    color: #e1eaf2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+.egl-contact-page .egl-contact-content {
+    display: grid;
+    grid-template-columns: .85fr 1.4fr;
+    gap: 35px;
+    padding: 45px;
+}
+.egl-contact-page .egl-contact-details {
+    padding: 30px;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+.egl-contact-page h2 {
+    color: #102f4c;
+    font-size: 25px;
+    font-weight: 800;
+}
+.egl-contact-page .egl-contact-details p {
+    color: #526579;
+    line-height: 1.8;
+}
+.egl-contact-page .egl-contact-details a {
+    color: #98701d;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.egl-contact-page .egl-contact-form {
+    min-width: 0;
+}
+.egl-contact-page .egl-contact-form input:not([type=submit]),
+.egl-contact-page .egl-contact-form textarea,
+.egl-contact-page .egl-contact-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #d6e0e9;
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+.egl-contact-page .egl-contact-form input[type=submit],
+.egl-contact-page .egl-contact-form button {
+    padding: 14px 27px;
+    border: 0;
+    border-radius: 7px;
+    background: #c79a3b;
+    color: #102b45;
+    font-weight: 800;
+    cursor: pointer;
+}
+.egl-contact-page .egl-contact-bottom {
+    padding: 22px;
+    color: #e9eff5;
+    text-align: center;
+    background: #0b2945;
+}
+.egl-contact-page .egl-contact-bottom strong {
+    color: #e2b650;
+}
+@keyframes egl-contact-ring {
+    to { transform: rotate(360deg); }
+}
+@keyframes egl-contact-flight {
+    0%,100% { transform: translate(0,0) rotate(-8deg); }
+    50% { transform: translate(-35px,18px) rotate(5deg); }
+}
+@media(max-width:760px) {
+    .egl-contact-page .egl-contact-hero {
+        min-height: 330px;
+        padding: 35px 24px;
+    }
+    .egl-contact-page .egl-contact-hero:after {
+        right: 8%;
+        top: 8%;
+        font-size: 55px;
+        opacity: .35;
+    }
+    .egl-contact-page .egl-contact-content {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .egl-contact-page .egl-contact-hero:before,
+    .egl-contact-page .egl-contact-hero:after {
+        animation: none;
+    }
+}
