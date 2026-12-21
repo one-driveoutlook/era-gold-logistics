@@ -1,0 +1,11 @@
+backups/
+.env
+.env.*
+.git/
+.gitignore
+docker-compose.yml*
+*.backup*
+*.bak
+*.before-contact-upgrade
+*.contact-backup-*
+__pycache__/

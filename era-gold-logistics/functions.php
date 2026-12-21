@@ -1,6 +1,15 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+function egl_api_base_url() {
+    $url = getenv('EGL_API_BASE_URL');
+    if (!$url) {
+        $url = 'http://shipping-api:8000';
+    }
+    return rtrim(esc_url_raw($url), '/');
+}
+
+
 function egl_theme_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -27,7 +36,7 @@ function egl_ajax_track_shipment() {
         wp_send_json_error(['message' => 'Please enter a valid tracking number.'], 400);
     }
 
-    $api_url = 'http://shipping-api:8000/api/track/' . rawurlencode($tracking_number);
+    $api_url = egl_api_base_url() . '/api/track/' . rawurlencode($tracking_number);
     $response = wp_remote_get($api_url, ['timeout' => 10]);
 
     if (is_wp_error($response)) {
@@ -85,7 +94,7 @@ function egl_shipments_admin_page() {
             'destination' => sanitize_text_field(wp_unslash($_POST['destination'] ?? ''))
         ];
 
-        $response = wp_remote_post('http://shipping-api:8000/api/shipments', [
+        $response = wp_remote_post(egl_api_base_url() . '/api/shipments', [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Authorization' => 'Bearer ' . $token
@@ -117,7 +126,7 @@ function egl_shipments_admin_page() {
             $message = 'Invalid tracking number.';
         } else {
             $response = wp_remote_request(
-                'http://shipping-api:8000/api/shipments/' . rawurlencode($tracking) . '/status',
+                egl_api_base_url() . '/api/shipments/' . rawurlencode($tracking) . '/status',
                 [
                     'method' => 'PATCH',
                     'headers' => [
@@ -220,7 +229,7 @@ function egl_shipment_history_page() {
         $status = sanitize_text_field(wp_unslash($_POST['status'] ?? ''));
 
         $response = wp_remote_request(
-            'http://shipping-api:8000/api/shipments/' . rawurlencode($tracking) . '/status',
+            egl_api_base_url() . '/api/shipments/' . rawurlencode($tracking) . '/status',
             [
                 'method' => 'PATCH',
                 'headers' => [
@@ -246,7 +255,7 @@ function egl_shipment_history_page() {
     $url = add_query_arg(
         'q',
         $search,
-        'http://shipping-api:8000/api/shipments'
+        egl_api_base_url() . '/api/shipments'
     );
 
     $response = wp_remote_get($url, [
