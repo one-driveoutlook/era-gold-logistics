@@ -169,11 +169,4 @@
                 <a class="egl-df-cta-card" href="<?php echo esc_url(home_url('/contact-us/')); ?>">
                     <span class="egl-card-tag">PARTNERSHIPS & QUOTES</span>
                     <h3>Talk to our dispatch team</h3>
-                    <p>Request custom commercial rates or speak with a dedicated logistics coordinator.</p>
-                    <span class="egl-df-link">Contact Era Gold ↗</span>
-                </a>
-            </div>
-        </div>
-    </section>
-</main>
-<?php get_footer(); ?>
+
