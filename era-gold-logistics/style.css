@@ -1169,3 +1169,20 @@ input[type="submit"]:hover,
 .egl-hero-content {
   position: relative;
 }
+
+/* EGL PREMIUM HERO BACKGROUND */
+.egl-hero {
+  background-color: #071a2c;
+  background-image:
+    linear-gradient(90deg, rgba(4,18,32,.94), rgba(4,18,32,.55)),
+    url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2200&q=85");
+  background-position: center;
+  background-size: cover;
+}
+.egl-hero-image {
+  background-position: center;
+  background-size: cover;
+}
+.egl-hero-content {
+  position: relative;
+}
