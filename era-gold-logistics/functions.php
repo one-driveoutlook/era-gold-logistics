@@ -99,7 +99,8 @@ function egl_shipments_admin_page() {
         $payload = [
             'customer_name' => sanitize_text_field(wp_unslash($_POST['customer_name'] ?? '')),
             'origin' => sanitize_text_field(wp_unslash($_POST['origin'] ?? '')),
-            'destination' => sanitize_text_field(wp_unslash($_POST['destination'] ?? ''))
+            'destination' => sanitize_text_field(wp_unslash($_POST['destination'] ?? '')),
+            'current_location' => sanitize_text_field(wp_unslash($_POST['current_location'] ?? ''))
         ];
 
         $response = wp_remote_post(egl_api_base_url() . '/api/shipments', [
@@ -141,7 +142,7 @@ function egl_shipments_admin_page() {
                         'Content-Type' => 'application/json',
                         'Authorization' => 'Bearer ' . $token
                     ],
-                    'body' => wp_json_encode(['status' => $status]),
+                    'body' => wp_json_encode(['status' => $status, 'current_location' => sanitize_text_field(wp_unslash($_POST['current_location'] ?? ''))]),
                     'timeout' => 20
                 ]
             );
@@ -172,6 +173,7 @@ function egl_shipments_admin_page() {
                 <tr><th>Customer name</th><td><input required minlength="2" maxlength="150" name="customer_name" class="regular-text"></td></tr>
                 <tr><th>Origin</th><td><input required minlength="2" maxlength="200" name="origin" class="regular-text"></td></tr>
                 <tr><th>Destination</th><td><input required minlength="2" maxlength="200" name="destination" class="regular-text"></td></tr>
+                <tr><th>Current Location / Hub</th><td><input maxlength="200" name="current_location" class="regular-text" placeholder="e.g. Melbourne Sorting Hub, VIC"></td></tr>
             </table>
             <p><button class="button button-primary" name="egl_create_shipment" value="1">Create Shipment</button></p>
         </form>
@@ -182,8 +184,10 @@ function egl_shipments_admin_page() {
             <?php wp_nonce_field('egl_update_status_action'); ?>
             <table class="form-table">
                 <tr><th>Tracking number</th><td><input required name="tracking_number" pattern="EGL-[A-Fa-f0-9]{12}" class="regular-text" placeholder="EGL-XXXXXXXXXXXX"></td></tr>
+                <tr><th>Current Location / Hub</th><td><input maxlength="200" name="current_location" class="regular-text" placeholder="e.g. Sydney Airport Hub, NSW"></td></tr>
                 <tr><th>New status</th><td>
-                    <select name="status">
+                    <input type="text" name="current_location" value="<?php echo esc_attr($shipment['current_location'] ?? ''); ?>" placeholder="Update location" style="width:170px;margin-right:6px">
+                            <select name="status">
                         <?php foreach (['Shipment Created','Picked Up','In Transit','Out for Delivery','Delivered','Delivery Exception'] as $status): ?>
                             <option value="<?php echo esc_attr($status); ?>"><?php echo esc_html($status); ?></option>
                         <?php endforeach; ?>
@@ -237,7 +241,7 @@ function egl_shipment_history_page() {
                     'Authorization' => 'Bearer ' . $token,
                     'Content-Type' => 'application/json'
                 ],
-                'body' => wp_json_encode(['status' => $status]),
+                'body' => wp_json_encode(['status' => $status, 'current_location' => sanitize_text_field(wp_unslash($_POST['current_location'] ?? ''))]),
                 'timeout' => 20
             ]
         );
@@ -305,6 +309,7 @@ function egl_shipment_history_page() {
                     <th>Origin</th>
                     <th>Destination</th>
                     <th>Created</th>
+                    <th>Current Location</th>
                     <th>Current Status</th>
                     <th>Update Status</th>
                 </tr>
@@ -319,6 +324,7 @@ function egl_shipment_history_page() {
                     <td><?php echo esc_html($shipment['origin']); ?></td>
                     <td><?php echo esc_html($shipment['destination']); ?></td>
                     <td><?php echo esc_html(wp_date('Y-m-d H:i', strtotime($shipment['created_at']))); ?></td>
+                    <td><?php echo esc_html($shipment['current_location'] ?? $shipment['origin']); ?></td>
                     <td><?php echo esc_html($shipment['status']); ?></td>
                     <td>
                         <form method="post">
@@ -631,6 +637,11 @@ function egl_tracking_portal_shortcode_v2() {
                         hour: '2-digit', minute: '2-digit'
                     })
                     : 'Not available';
+                const locInfo = make('div', 'egl-premium-updated');
+                locInfo.append(
+                    make('span', 'egl-premium-caption', 'CURRENT LOCATION'),
+                    make('strong', '', shipment.current_location || shipment.origin || 'In Transit')
+                );
                 const updateInfo = make('div', 'egl-premium-updated');
                 updateInfo.append(
                     make('span', 'egl-premium-caption', 'LAST UPDATED'),
@@ -640,34 +651,13 @@ function egl_tracking_portal_shortcode_v2() {
                 support.className = 'egl-premium-support';
                 support.href = '<?php echo esc_url(home_url('/contact-us/')); ?>';
                 support.textContent = 'NEED HELP? CONTACT US →';
-                footer.append(updateInfo, support);
+                footer.append(locInfo, updateInfo, support);
                 card.append(footer);
 
                 result.replaceChildren(card);
                 message.textContent = 'Shipment information successfully retrieved.';
 
-                result.append(card);
-                message.textContent = 'Shipment information found.';
-                const card = document.createElement('div');
-                card.className = 'egl-portal-result';
-                const fields = [
-                    ['Tracking number', shipment.tracking_number],
-                    ['Current status', shipment.status],
-                    ['Origin', shipment.origin],
-                    ['Destination', shipment.destination],
-                    ['Last updated', shipment.updated_at]
-                ];
-                fields.forEach(([label, value]) => {
-                    const item = document.createElement('div');
-                    item.className = 'egl-portal-result-item';
-                    const heading = document.createElement('span');
-                    heading.textContent = label;
-                    const detail = document.createElement('strong');
-                    detail.textContent = value || 'Not available';
-                    item.append(heading, detail);
-                    card.append(item);
-                });
-                result.append(card);
+
             } catch (error) {
                 message.textContent = error.message || 'Something went wrong. Please try again.';
             } finally {

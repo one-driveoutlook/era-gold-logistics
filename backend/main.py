@@ -11,7 +11,7 @@ DATABASE_URL = os.environ["DATABASE_URL"]
 ADMIN_TOKEN = os.getenv("API_ADMIN_TOKEN", "")
 bearer = HTTPBearer(auto_error=False)
 
-app = FastAPI(title="Era Gold Logistics API", version="1.2.0")
+app = FastAPI(title="Era Gold Logistics API", version="1.3.0")
 
 def require_admin(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
     if not ADMIN_TOKEN or not credentials or not secrets.compare_digest(credentials.credentials, ADMIN_TOKEN):
@@ -33,10 +33,15 @@ def startup():
                         customer_name VARCHAR(150) NOT NULL,
                         origin VARCHAR(200) NOT NULL,
                         destination VARCHAR(200) NOT NULL,
+                        current_location VARCHAR(200) NOT NULL DEFAULT '',
                         status VARCHAR(50) NOT NULL DEFAULT 'Shipment Created',
                         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
                     )
+                """)
+                conn.execute("""
+                    ALTER TABLE shipments
+                    ADD COLUMN IF NOT EXISTS current_location VARCHAR(200) NOT NULL DEFAULT ''
                 """)
             return
         except psycopg.OperationalError:
@@ -48,17 +53,23 @@ class ShipmentCreate(BaseModel):
     customer_name: str = Field(min_length=2, max_length=150)
     origin: str = Field(min_length=2, max_length=200)
     destination: str = Field(min_length=2, max_length=200)
+    current_location: str = Field(default="", max_length=200)
 
 class StatusUpdate(BaseModel):
     status: str = Field(min_length=2, max_length=50)
+    current_location: str = Field(default="", max_length=200)
 
 def serialize(row):
     return {
-        "id": row[0], "tracking_number": row[1],
-        "customer_name": row[2], "origin": row[3],
-        "destination": row[4], "status": row[5],
-        "created_at": row[6].isoformat(),
-        "updated_at": row[7].isoformat()
+        "id": row[0],
+        "tracking_number": row[1],
+        "customer_name": row[2],
+        "origin": row[3],
+        "destination": row[4],
+        "current_location": row[5] or row[3],
+        "status": row[6],
+        "created_at": row[7].isoformat(),
+        "updated_at": row[8].isoformat()
     }
 
 @app.get("/")
@@ -74,14 +85,15 @@ def health():
 @app.post("/api/shipments", status_code=201)
 def create_shipment(data: ShipmentCreate, _: bool = Depends(require_admin)):
     tracking = "EGL-" + uuid.uuid4().hex[:12].upper()
+    loc = data.current_location.strip() or data.origin.strip()
     with connect() as conn:
         row = conn.execute("""
             INSERT INTO shipments
-            (tracking_number, customer_name, origin, destination)
-            VALUES (%s, %s, %s, %s)
+            (tracking_number, customer_name, origin, destination, current_location)
+            VALUES (%s, %s, %s, %s, %s)
             RETURNING id, tracking_number, customer_name, origin,
-                      destination, status, created_at, updated_at
-        """, (tracking, data.customer_name, data.origin, data.destination)).fetchone()
+                      destination, current_location, status, created_at, updated_at
+        """, (tracking, data.customer_name, data.origin, data.destination, loc)).fetchone()
     return serialize(row)
 
 @app.get("/api/track/{tracking_number}")
@@ -89,7 +101,7 @@ def track_shipment(tracking_number: str):
     with connect() as conn:
         row = conn.execute("""
             SELECT id, tracking_number, customer_name, origin,
-                   destination, status, created_at, updated_at
+                   destination, current_location, status, created_at, updated_at
             FROM shipments WHERE tracking_number = %s
         """, (tracking_number.upper(),)).fetchone()
     if not row:
@@ -101,32 +113,40 @@ def update_status(tracking_number: str, data: StatusUpdate, _: bool = Depends(re
     allowed = {"Shipment Created", "Picked Up", "In Transit", "Out for Delivery", "Delivered", "Delivery Exception"}
     if data.status not in allowed:
         raise HTTPException(status_code=400, detail="Invalid shipment status")
+    loc = data.current_location.strip()
     with connect() as conn:
-        row = conn.execute("""
-            UPDATE shipments SET status = %s, updated_at = NOW()
-            WHERE tracking_number = %s
-            RETURNING id, tracking_number, customer_name, origin,
-                      destination, status, created_at, updated_at
-        """, (data.status, tracking_number.upper())).fetchone()
+        if loc:
+            row = conn.execute("""
+                UPDATE shipments SET status = %s, current_location = %s, updated_at = NOW()
+                WHERE tracking_number = %s
+                RETURNING id, tracking_number, customer_name, origin,
+                          destination, current_location, status, created_at, updated_at
+            """, (data.status, loc, tracking_number.upper())).fetchone()
+        else:
+            row = conn.execute("""
+                UPDATE shipments SET status = %s, updated_at = NOW()
+                WHERE tracking_number = %s
+                RETURNING id, tracking_number, customer_name, origin,
+                          destination, current_location, status, created_at, updated_at
+            """, (data.status, tracking_number.upper())).fetchone()
     if not row:
         raise HTTPException(status_code=404, detail="Shipment not found")
     return serialize(row)
 
-
-# EGL ADMIN SHIPMENT HISTORY
 @app.get("/api/shipments")
 def list_shipments(q: str = "", _: bool = Depends(require_admin)):
     search = "%" + q.strip() + "%"
     with connect() as conn:
         rows = conn.execute("""
             SELECT id, tracking_number, customer_name, origin,
-                   destination, status, created_at, updated_at
+                   destination, current_location, status, created_at, updated_at
             FROM shipments
             WHERE tracking_number ILIKE %s
                OR customer_name ILIKE %s
                OR origin ILIKE %s
                OR destination ILIKE %s
+               OR current_location ILIKE %s
             ORDER BY created_at DESC
             LIMIT 100
-        """, (search, search, search, search)).fetchall()
+        """, (search, search, search, search, search)).fetchall()
     return {"shipments": [serialize(row) for row in rows]}
