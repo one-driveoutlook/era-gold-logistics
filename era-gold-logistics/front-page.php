@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="egl-df-hero-visual">
-                <img src="https://https://unsplash.com" alt="International container ship and global logistics network">
+                <img src="https://unsplash.com" alt="International container ship and global logistics network">
                 <div class="egl-df-badge">
                     <strong>98.6%</strong>
                     <span>On-Time Delivery SLA</span>
@@ -44,7 +44,7 @@
             </div>
             <div class="egl-df-timeline-grid">
                 <article class="egl-df-person-card">
-                    <img src="https://https://unsplash.com" alt="Ocean freight container vessel">
+                    <img src="https://unsplash.com" alt="Ocean freight container vessel">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">01 / OCEAN</span>
                         <h3>Ocean freight</h3>
@@ -53,7 +53,7 @@
                     </div>
                 </article>
                 <article class="egl-df-person-card">
-                    <img src="https://https://unsplash.com" alt="Air cargo freight aircraft">
+                    <img src="https://unsplash.com" alt="Air cargo freight aircraft">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">02 / AIR</span>
                         <h3>Air freight</h3>
@@ -62,7 +62,7 @@
                     </div>
                 </article>
                 <article class="egl-df-person-card">
-                    <img src="https://https://unsplash.com" alt="Road transport fleet">
+                    <img src="https://unsplash.com" alt="Road transport fleet">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">03 / ROAD</span>
                         <h3>Road transport</h3>
@@ -71,7 +71,7 @@
                     </div>
                 </article>
                 <article class="egl-df-person-card">
-                    <img src="https://https://unsplash.com" alt="Express parcel sorting hub">
+                    <img src="https://unsplash.com" alt="Express parcel sorting hub">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">04 / PARCELS</span>
                         <h3>Courier &amp; parcels</h3>

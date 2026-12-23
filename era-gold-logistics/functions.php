@@ -20,7 +20,7 @@ function egl_theme_setup() {
 add_action('after_setup_theme', 'egl_theme_setup');
 
 function egl_enqueue_styles() {
-    wp_enqueue_style('egl-style', get_stylesheet_uri(), array(), '1.0.2');
+    wp_enqueue_style('egl-style', get_stylesheet_uri(), array(), '2.2.0');
 }
 add_action('wp_enqueue_scripts', 'egl_enqueue_styles');
 
