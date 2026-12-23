@@ -772,7 +772,7 @@ add_action('admin_post_egl_send_contact_message', 'egl_handle_contact_message');
 /* EGL_PAGE_UPGRADES_END */
 
 add_filter("template_include", function ($template) {
-    if (is_page("privacy-policy")) {
+    if (is_page(array("privacy-policy", "privacy"))) {
         $custom = locate_template("page-privacy-policy.php");
         if ($custom) return $custom;
     }
