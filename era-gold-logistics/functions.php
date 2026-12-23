@@ -770,35 +770,3 @@ function egl_handle_contact_message() {
 add_action('admin_post_nopriv_egl_send_contact_message', 'egl_handle_contact_message');
 add_action('admin_post_egl_send_contact_message', 'egl_handle_contact_message');
 /* EGL_PAGE_UPGRADES_END */
-
-add_filter("template_include", function ($template) {
-    if (is_page(array("privacy-policy", "privacy"))) {
-        $custom = locate_template("page-privacy-policy.php");
-        if ($custom) return $custom;
-    }
-    return $template;
-});
-
-add_filter('template_include', function ($template) {
-    if (is_page(array('about', 'about-us'))) {
-        $t = locate_template('page-about-us.php');
-        if ($t) return $t;
-    }
-    if (is_page(array('track-shipment', 'track'))) {
-        $t = locate_template('page-track-shipment.php');
-        if ($t) return $t;
-    }
-    if (is_page(array('our-services', 'services'))) {
-        $t = locate_template('page-our-services.php');
-        if ($t) return $t;
-    }
-    if (is_page(array('contact', 'contact-us'))) {
-        $t = locate_template('page-contact-us.php');
-        if ($t) return $t;
-    }
-    if (is_page(array('privacy-policy', 'privacy'))) {
-        $t = locate_template('page-privacy-policy.php');
-        if ($t) return $t;
-    }
-    return $template;
-});
