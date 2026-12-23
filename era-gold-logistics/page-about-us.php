@@ -1,6 +1,5 @@
 <?php /* Template Name: About Us */ get_header(); ?>
 <main class="egl-modern egl-about-v2">
-    <!-- 1. Editorial Hero -->
     <section class="egl-df-hero">
         <div class="egl-container egl-df-hero-grid">
             <div>
@@ -22,7 +21,6 @@
         </div>
     </section>
 
-    <!-- 2. Split Storytelling (Who We Are + Where Tech Drives Value) -->
     <section class="egl-df-story">
         <div class="egl-container">
             <div class="egl-df-split">
@@ -52,7 +50,6 @@
         </div>
     </section>
 
-    <!-- 3. Era Gold By The Numbers -->
     <section class="egl-df-numbers">
         <div class="egl-container">
             <div class="egl-df-numbers-head">
@@ -84,7 +81,6 @@
         </div>
     </section>
 
-    <!-- 4. People Behind Every Delivery (3-Card Visual Showcase) -->
     <section class="egl-df-people">
         <div class="egl-container">
             <div class="egl-df-center-head">
@@ -120,7 +116,6 @@
         </div>
     </section>
 
-    <!-- 5. Milestone Timeline -->
     <section class="egl-df-timeline">
         <div class="egl-container">
             <div class="egl-df-numbers-head">
@@ -152,7 +147,6 @@
         </div>
     </section>
 
-    <!-- 6. Bottom 3-Card Action Banner ("Learn how we can help you") -->
     <section class="egl-df-cta-band">
         <div class="egl-container">
             <div class="egl-df-center-head">
@@ -171,16 +165,20 @@
                     <h3>Track an active shipment</h3>
                     <p>Check real-time hub scans and estimated delivery windows with your tracking ID.</p>
                     <span class="egl-df-link">Open tracking portal ↗</span>
-
                 </a>
                 <a class="egl-df-cta-card" href="<?php echo esc_url(home_url('/contact-us/')); ?>">
                     <span class="egl-card-tag">PARTNERSHIPS & QUOTES</span>
                     <h3>Talk to our dispatch team</h3>
-                    <p>Request custom commercial rates or speak with a dedicated logistics coordinator.</p>
-                    <span class="egl-df-link">Contact Era Gold ↗</span>
-                </a>
-            </div>
-        </div>
-    </section>
-</main>
-<?php get_footer(); ?>
+
+
+### Now Verify PHP Syntax, Update Routing in `functions.php`, and Push
+```bash
+cat << 'EOF' >> ./era-gold-logistics/functions.php
+
+add_filter('template_include', function ($template) {
+    if (is_page(array('about', 'about-us'))) {
+        $custom = locate_template('page-about-us.php');
+        if ($custom) return $custom;
+    }
+    return $template;
+});
