@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 function egl_api_base_url() {
     $url = getenv('EGL_API_BASE_URL');
     if (!$url) {
-        $url = 'http://shipping-api:8000';
+        $url = 'https://era-gold-logistics.onrender.com';
     }
     return rtrim(esc_url_raw($url), '/');
 }
@@ -60,6 +60,14 @@ function egl_ajax_track_shipment() {
 add_action('wp_ajax_egl_track_shipment', 'egl_ajax_track_shipment');
 add_action('wp_ajax_nopriv_egl_track_shipment', 'egl_ajax_track_shipment');
 
+
+/* EGL PREMIUM INNER PAGES */
+add_filter('body_class', function ($classes) {
+    if (is_page(array('track-shipment', 'our-services', 'about-us', 'contact-us'))) {
+        $classes[] = 'egl-premium-page';
+    }
+    return $classes;
+});
 
 /* ERA GOLD LOGISTICS - SECURE SHIPMENT ADMIN */
 add_action('admin_menu', function () {
@@ -149,13 +157,6 @@ function egl_shipments_admin_page() {
         }
     }
 
-/* EGL PREMIUM INNER PAGES */
-add_filter('body_class', function ($classes) {
-    if (is_page(array('track-shipment', 'our-services', 'about-us', 'contact-us'))) {
-        $classes[] = 'egl-premium-page';
-    }
-    return $classes;
-});
 
 ?>
     <div class="wrap">
