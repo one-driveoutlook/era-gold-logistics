@@ -1,0 +1,10 @@
+<svg xmlns="http://w3.org" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" fill="#0b253e"/>
+  <path d="M0 280 L600 280" stroke="#d5ad59" stroke-width="2"/>
+  <rect x="90" y="130" width="260" height="150" fill="#071a2c" stroke="#d5ad59" stroke-width="2"/>
+  <rect x="365" y="175" width="135" height="105" fill="#102b45" stroke="#d5ad59" stroke-width="2"/>
+  <circle cx="165" cy="295" r="22" fill="#071a2c" stroke="#d5ad59" stroke-width="3"/>
+  <circle cx="295" cy="295" r="22" fill="#071a2c" stroke="#d5ad59" stroke-width="3"/>
+  <circle cx="445" cy="295" r="22" fill="#071a2c" stroke="#d5ad59" stroke-width="3"/>
+  <text x="90" y="95" fill="#d5ad59" font-family="Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="3">ERA GOLD LOGISTICS • VERIFIED TRANSIT</text>
+</svg>
