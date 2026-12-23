@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="egl-df-hero-visual">
-                <img src="https://unsplash.com" alt="Era Gold Logistics sorting hub and container operations">
+                <img src="https://https://unsplash.com" alt="Era Gold Logistics sorting hub and container operations">
                 <div class="egl-df-badge">
                     <strong>98.6%</strong>
                     <span>On-Time SLA Performance</span>
@@ -89,7 +89,7 @@
             </div>
             <div class="egl-df-people-grid">
                 <article class="egl-df-person-card">
-                    <img src="https://unsplash.com" alt="Friendly customer service specialists">
+                    <img src="https://https://unsplash.com" alt="Friendly customer service specialists">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">CUSTOMER CARE</span>
                         <h3>Friendly people</h3>
@@ -97,7 +97,7 @@
                     </div>
                 </article>
                 <article class="egl-df-person-card">
-                    <img src="https://unsplash.com" alt="Reliable warehouse and sorting hub team">
+                    <img src="https://https://unsplash.com" alt="Reliable warehouse and sorting hub team">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">HUB OPERATIONS</span>
                         <h3>Reliable people</h3>
@@ -105,7 +105,7 @@
                     </div>
                 </article>
                 <article class="egl-df-person-card">
-                    <img src="https://unsplash.com" alt="Efficient fleet drivers delivering goods">
+                    <img src="https://https://unsplash.com" alt="Efficient fleet drivers delivering goods">
                     <div class="egl-df-person-body">
                         <span class="egl-card-tag">FLEET & LINEHAUL</span>
                         <h3>Efficient people</h3>
