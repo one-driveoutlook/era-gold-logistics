@@ -814,3 +814,110 @@ add_action('init', function () {
     flush_rewrite_rules();
     update_option('egl_quick_links_provisioned_v1', 1);
 });
+
+/* POPULATE RICH WRITE-UPS FOR INNER PAGES */
+add_action('init', function () {
+    if (get_option('egl_rich_pages_populated_v1')) {
+        return;
+    }
+
+    $pages = array(
+        'track-shipment' => array(
+            'title'   => 'Track Shipment',
+            'content' => '<p class="egl-lead">Enter your Era Gold Logistics tracking reference (<code>EGL-...</code>) below to view real-time hub scans, transit milestones, and delivery status.</p>[egl_tracking_portal]'
+        ),
+        'our-services' => array(
+            'title'   => 'Our Services',
+            'content' => '
+<div class="egl-page-writeup">
+  <p class="egl-lead">Era Gold Logistics provides end-to-end freight forwarding, customs clearance, and express courier solutions engineered for reliability across domestic and international trade corridors.</p>
+  <div class="egl-cards-grid">
+    <div class="egl-card">
+      <span class="egl-kicker">01 / OCEAN FREIGHT</span>
+      <h3>Global Sea Cargo (FCL &amp; LCL)</h3>
+      <p>Dependable Full Container Load (20ft, 40ft &amp; High-Cube) and consolidated Less-than-Container Load shipping across major international ports, complete with port-to-door drayage and schedule visibility.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">02 / AIR FREIGHT</span>
+      <h3>Priority Air Cargo Uplift</h3>
+      <p>Time-critical domestic and international air freight with next-flight-out options, priority tarmac handling, and streamlined airport-to-door customs clearance for urgent commercial inventory.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">03 / ROAD TRANSPORT</span>
+      <h3>Interstate &amp; Metro Linehaul</h3>
+      <p>Scheduled Full Truckload (FTL) and pallet distribution connecting ports, regional depots, and retail distribution centres with GPS-monitored transit milestones.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">04 / COURIER &amp; PARCELS</span>
+      <h3>Express Door-to-Door Parcels</h3>
+      <p>Fast same-day metro and next-day regional parcel delivery for e-commerce brands and businesses, featuring live <code>EGL-...</code> milestone tracking and verified proof of delivery.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">05 / CUSTOMS CLEARANCE</span>
+      <h3>Cross-Border Trade Compliance</h3>
+      <p>Complete import/export documentation, tariff classification, duty management, and quarantine inspection coordination to keep your cargo moving smoothly across borders.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">06 / WAREHOUSING &amp; 3PL</span>
+      <h3>Storage &amp; Order Fulfillment</h3>
+      <p>Secure short- and long-term storage, container unpacking, palletization, and pick-and-pack fulfillment tailored to growing wholesale and e-commerce supply chains.</p>
+    </div>
+  </div>
+</div>'
+        ),
+        'about-us' => array(
+            'title'   => 'About Us',
+            'content' => '
+<div class="egl-page-writeup">
+  <p class="egl-lead">Era Gold Logistics is a modern courier, parcel, and multimodal freight partner built around a simple promise: careful handling, clear communication, and reliable delivery on every shipment.</p>
+  <h2>Who We Are</h2>
+  <p>From individual express parcels to coordinated international sea and air cargo, we bridge the gap between traditional freight forwarding and modern digital tracking. Our operations team works around the clock across key transit hubs to ensure every consignment moves safely from origin pickup to final-mile handoff.</p>
+  <h2>Why Businesses Choose Era Gold</h2>
+  <div class="egl-cards-grid">
+    <div class="egl-card">
+      <span class="egl-kicker">98.6% ON-TIME SLA</span>
+      <h3>Predictable Transit Windows</h3>
+      <p>Disciplined route planning and proactive exception management keep your supply chain running on schedule even during peak shipping seasons.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">24/7 VISIBILITY</span>
+      <h3>Real-Time Scan Telemetry</h3>
+      <p>Every pickup, hub transfer, customs clearance, and delivery scan is recorded live so you and your customers always know where your shipment stands.</p>
+    </div>
+    <div class="egl-card">
+      <span class="egl-kicker">DEDICATED SUPPORT</span>
+      <h3>Direct Dispatch Coordinators</h3>
+      <p>No automated runarounds—speak directly with experienced logistics specialists who understand your cargo requirements and deadlines.</p>
+    </div>
+  </div>
+</div>'
+        ),
+        'contact-us' => array(
+            'title'   => 'Contact Us',
+            'content' => '<p class="egl-lead">Need a commercial freight quote, urgent air uplift, or assistance with an active shipment? Send our dispatch team a message below and we will respond promptly.</p>[egl_contact_form]'
+        ),
+    );
+
+    foreach ($pages as $slug => $data) {
+        $existing = get_page_by_path($slug);
+        if ($existing) {
+            wp_update_post(array(
+                'ID'           => $existing->ID,
+                'post_title'   => $data['title'],
+                'post_content' => $data['content'],
+                'post_status'  => 'publish',
+            ));
+        } else {
+            wp_insert_post(array(
+                'post_title'   => $data['title'],
+                'post_name'    => $slug,
+                'post_content' => $data['content'],
+                'post_status'  => 'publish',
+                'post_type'    => 'page',
+            ));
+        }
+    }
+
+    flush_rewrite_rules();
+    update_option('egl_rich_pages_populated_v1', 1);
+});
