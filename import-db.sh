@@ -5,16 +5,15 @@ docker-entrypoint.sh apache2-foreground &
 APACHE_PID=$!
 
 sleep 10
-cd /var/www/html
 
-if [ -f /tmp/local_wordpress.sql ]; then
-  php -r 'copy("https://githubusercontent.com", "wp-cli.phar");'
-  php wp-cli.phar db import /tmp/local_wordpress.sql --allow-root
-  php wp-cli.phar search-replace "http://localhost:8080" "https://onrender.com" --all-tables --allow-root
-  php wp-cli.phar theme activate era-gold-logistics --allow-root
-  php wp-cli.phar rewrite flush --hard --allow-root
-  php wp-cli.phar cache flush --allow-root
-  rm -f wp-cli.phar /tmp/local_wordpress.sql
+if [ -f /tmp/era-gold-wordpress.sql ]; then
+  DB_HOST_ONLY="${WORDPRESS_DB_HOST%:*}"
+  DB_PORT_ONLY="${WORDPRESS_DB_HOST#*:}"
+  [ "$DB_HOST_ONLY" = "$DB_PORT_ONLY" ] && DB_PORT_ONLY="3306"
+
+  sed -i "s|http://localhost:8080|$LIVE_URL|g" /tmp/era-gold-wordpress.sql
+  mysql -h"$DB_HOST_ONLY" -P"$DB_PORT_ONLY" -u"$WORDPRESS_DB_USER" -p"$WORDPRESS_DB_PASSWORD" "$WORDPRESS_DB_NAME" < /tmp/era-gold-wordpress.sql
+  rm -f /tmp/era-gold-wordpress.sql
 fi
 
 wait $APACHE_PID
