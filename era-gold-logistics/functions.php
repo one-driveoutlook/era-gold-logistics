@@ -718,11 +718,10 @@ function egl_contact_form_shortcode_v2() {
                 <h2>Let's get your enquiry moving.</h2>
                 <p>For shipment updates, visit our tracking page and enter your tracking number.</p>
                 <a class="egl-contact-track-link" href="<?php echo esc_url(home_url('/track-shipment/')); ?>">Track a shipment</a>
-                <div class="egl-contact-email">
-                    <span>Contact email</span>
-                    <strong><?php echo esc_html(get_option('admin_email')); ?></strong>
+                <div class="egl-contact-support-note">
+                    <h3>Reliable support, every step.</h3>
+                    <p>Our team is here to help with shipment enquiries, delivery support and business logistics.</p>
                 </div>
-                <p class="egl-contact-small">Please do not include payment card details or passwords in your message.</p>
             </aside>
         </div>
     </section>
