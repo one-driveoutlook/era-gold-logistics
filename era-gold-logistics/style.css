@@ -759,3 +759,16 @@ body.egl-premium-page .wp-block-columns {
 .egl-legal-doc ul{padding-left:20px;margin:0 0 18px}
 .egl-legal-doc li{margin-bottom:8px}
 .egl-legal-doc a{color:var(--egl-navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--egl-gold)}
+
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(7,26,44,.95)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(213,173,89,.3)}
+.nav-list a{position:relative;padding:6px 0}
+.nav-list a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--egl-gold);transition:width .25s}
+.nav-list a:hover::after,.current-menu-item a::after{width:100%}
+.egl-vid-hero{position:relative;min-height:430px;display:flex;align-items:center;background:#071a2c;color:#fff;overflow:hidden;border-bottom:3px solid var(--egl-gold)}
+.egl-vid-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.egl-vid-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,32,.9) 0%,rgba(4,18,32,.68) 60%,rgba(4,18,32,.45) 100%);z-index:1}
+.egl-vid-inner{position:relative;z-index:2;padding:84px 0}
+.egl-vid-inner h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:14px 0;color:#fff;letter-spacing:-1.5px}
+.egl-vid-inner h1 em{font-family:Georgia,serif;font-weight:400;color:var(--egl-gold)}
+.egl-vid-inner p{max-width:600px;color:#e2e8f0;font-size:17px;line-height:1.7;margin:0}
+.egl-vid-body{padding:64px 0 84px;background:var(--egl-cream)}

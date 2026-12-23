@@ -911,3 +911,19 @@ add_action('init', function () {
     flush_rewrite_rules();
     update_option('egl_rich_pages_populated_v1', 1);
 });
+
+add_filter('template_include', function ($tpl) {
+    $map = [
+        'track-shipment' => 'page-track-shipment.php',
+        'our-services'   => 'page-our-services.php',
+        'about-us'       => 'page-about-us.php',
+        'contact-us'     => 'page-contact-us.php',
+    ];
+    foreach ($map as $slug => $file) {
+        if (is_page($slug)) {
+            $found = locate_template($file);
+            if ($found) return $found;
+        }
+    }
+    return $tpl;
+});
