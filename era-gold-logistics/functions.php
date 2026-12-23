@@ -770,3 +770,47 @@ function egl_handle_contact_message() {
 add_action('admin_post_nopriv_egl_send_contact_message', 'egl_handle_contact_message');
 add_action('admin_post_egl_send_contact_message', 'egl_handle_contact_message');
 /* EGL_PAGE_UPGRADES_END */
+
+/* AUTO-PROVISION QUICK LINKS PAGES ON INIT */
+add_action('init', function () {
+    if (get_option('egl_quick_links_provisioned_v1')) {
+        return;
+    }
+    $pages = [
+        'track-shipment' => [
+            'title'   => 'Track Shipment',
+            'content' => '[egl_tracking_portal]',
+        ],
+        'our-services' => [
+            'title'   => 'Our Services',
+            'content' => '<!-- Managed by EGL Premium Inner Pages -->',
+        ],
+        'about-us' => [
+            'title'   => 'About Us',
+            'content' => '<!-- Managed by EGL Premium Inner Pages -->',
+        ],
+        'contact-us' => [
+            'title'   => 'Contact Us',
+            'content' => '[egl_contact_form]',
+        ],
+    ];
+    foreach ($pages as $slug => $info) {
+        $existing = get_page_by_path($slug);
+        if (!$existing) {
+            wp_insert_post([
+                'post_title'   => $info['title'],
+                'post_name'    => $slug,
+                'post_content' => $info['content'],
+                'post_status'  => 'publish',
+                'post_type'    => 'page',
+            ]);
+        } elseif ($existing->post_status !== 'publish') {
+            wp_update_post([
+                'ID'          => $existing->ID,
+                'post_status' => 'publish',
+            ]);
+        }
+    }
+    flush_rewrite_rules();
+    update_option('egl_quick_links_provisioned_v1', 1);
+});
