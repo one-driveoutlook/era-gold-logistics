@@ -1186,3 +1186,44 @@ input[type="submit"]:hover,
 .egl-hero-content {
   position: relative;
 }
+
+/* EGL ROBUST HERO VIDEO LAYERING */
+.egl-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #061727;
+  background-position: center;
+  background-size: cover;
+}
+
+.egl-hero-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 0 !important;
+  opacity: 1 !important;
+  display: block !important;
+  pointer-events: none;
+}
+
+.egl-hero-image {
+  z-index: 0 !important;
+  opacity: .18 !important;
+}
+
+.egl-hero-shade {
+  z-index: 1 !important;
+}
+
+.egl-hero > :not(.egl-hero-video):not(.egl-hero-image):not(.egl-hero-shade) {
+  position: relative;
+  z-index: 2;
+}
+
+.egl-hero video {
+  visibility: visible !important;
+}
