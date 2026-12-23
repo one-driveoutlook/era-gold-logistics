@@ -926,3 +926,37 @@ add_filter('template_include', function ($tpl) {
     }
     return $tpl;
 });
+
+
+/* EGL BOT AND BROWSER RESTRICTIONS */
+
+/* Ask search engines and compliant crawlers not to index the website */
+add_action('wp_head', function () {
+    echo '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">' . "\n";
+}, 1);
+
+/* Prevent text selection, right-click menu, and dragging in the browser */
+add_action('wp_footer', function () {
+    ?>
+    <script>
+    (function () {
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+        });
+
+        document.addEventListener('selectstart', function (event) {
+            event.preventDefault();
+        });
+
+        document.addEventListener('dragstart', function (event) {
+            event.preventDefault();
+        });
+    })();
+    </script>
+    <?php
+}, 99);
+
+/* Tell compliant crawlers not to crawl */
+add_filter('robots_txt', function ($output, $public) {
+    return "User-agent: *\nDisallow: /\n";
+}, 99, 2);
