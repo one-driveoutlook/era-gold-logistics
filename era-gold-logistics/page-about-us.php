@@ -169,16 +169,11 @@
                 <a class="egl-df-cta-card" href="<?php echo esc_url(home_url('/contact-us/')); ?>">
                     <span class="egl-card-tag">PARTNERSHIPS & QUOTES</span>
                     <h3>Talk to our dispatch team</h3>
-
-
-### Now Verify PHP Syntax, Update Routing in `functions.php`, and Push
-```bash
-cat << 'EOF' >> ./era-gold-logistics/functions.php
-
-add_filter('template_include', function ($template) {
-    if (is_page(array('about', 'about-us'))) {
-        $custom = locate_template('page-about-us.php');
-        if ($custom) return $custom;
-    }
-    return $template;
-});
+                    <p>Request custom commercial rates or speak with a dedicated logistics coordinator.</p>
+                    <span class="egl-df-link">Contact Era Gold ↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+<?php get_footer(); ?>
