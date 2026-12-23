@@ -752,3 +752,10 @@ body.egl-premium-page .wp-block-columns {
   .egl-df-hero-grid,.egl-df-split,.egl-df-stats-grid,.egl-df-people-grid,.egl-df-timeline-grid,.egl-df-cta-grid,.egl-df-pillars{grid-template-columns:1fr}
   .egl-df-badge{left:16px;bottom:16px}
 }
+
+/* === Privacy Policy & Legal Document Styling === */
+.egl-legal-doc h2{font-size:24px;color:var(--egl-navy);margin:28px 0 12px;letter-spacing:-0.5px}
+.egl-legal-doc p,.egl-legal-doc li{color:var(--egl-muted);line-height:1.8;font-size:15px}
+.egl-legal-doc ul{padding-left:20px;margin:0 0 18px}
+.egl-legal-doc li{margin-bottom:8px}
+.egl-legal-doc a{color:var(--egl-navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--egl-gold)}
