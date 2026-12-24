@@ -960,3 +960,66 @@ add_action('wp_footer', function () {
 add_filter('robots_txt', function ($output, $public) {
     return "User-agent: *\nDisallow: /\n";
 }, 99, 2);
+
+/* ERA_GOLD_SECURITY_HARDENING_V1 */
+
+/**
+ * Security headers for Era Gold Logistics.
+ */
+add_action('send_headers', function () {
+    if (!headers_sent()) {
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        header('Referrer-Policy: strict-origin-when-cross-origin');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+
+        if (is_ssl()) {
+            header('Strict-Transport-Security: max-age=31536000');
+        }
+    }
+});
+
+/**
+ * Hide WordPress version information.
+ */
+add_filter('the_generator', '__return_empty_string');
+
+/**
+ * Disable XML-RPC if remote XML-RPC integrations are not required.
+ */
+add_filter('xmlrpc_enabled', '__return_false');
+
+/**
+ * Reject requests targeting common exposed files and scanner paths.
+ */
+add_action('template_redirect', function () {
+    $request_path = parse_url(
+        $_SERVER['REQUEST_URI'] ?? '/',
+        PHP_URL_PATH
+    );
+
+    if (!is_string($request_path)) {
+        return;
+    }
+
+    $blocked_patterns = [
+        '#(?:^|/)\\.env(?:$|/)#i',
+        '#(?:^|/)\\.git(?:$|/)#i',
+        '#(?:^|/)\\.svn(?:$|/)#i',
+        '#(?:^|/)wp-config\\.php$#i',
+        '#(?:^|/)phpinfo\\.php$#i',
+        '#(?:^|/)composer\\.(?:json|lock)$#i',
+        '#(?:^|/)\\.DS_Store$#i',
+        '#(?:^|/)vendor(?:$|/)#i',
+    ];
+
+    foreach ($blocked_patterns as $pattern) {
+        if (preg_match($pattern, $request_path)) {
+            status_header(403);
+            nocache_headers();
+            exit;
+        }
+    }
+}, 0);
+
+/* END ERA_GOLD_SECURITY_HARDENING_V1 */
